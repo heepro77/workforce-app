@@ -15,7 +15,7 @@
     --green:#0f9d58; --green-soft:#e5f6ec; --red:#e5484d; --red-soft:#fdecec;
     --amber:#9a6700; --amber-soft:#fff4d6; --radius:16px;
     --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
-    --tabbar-h:60px;            /* 하단 탭바 높이 — 본문 여백·문자/메신저 입력줄 위치가 이 값을 따른다 */
+    --tabbar-h:52px;            /* 하단 탭바 높이 — 본문 여백·문자/메신저 입력줄 위치가 이 값을 따른다 */
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -315,14 +315,14 @@
     position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);
     backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);
   }
-  .tabbar-inner{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+  .tabbar-inner{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(8,1fr)}
   .tab{
-    background:none;border:0;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;
-    font-size:13.5px;font-weight:800;color:#9aa3af;letter-spacing:-.2px;
+    background:none;border:0;padding:0;position:relative;height:calc(var(--tabbar-h) - 1px);
+    display:flex;align-items:center;justify-content:center;
+    font-size:15.5px;font-weight:800;color:#8b95a1;letter-spacing:-.4px;line-height:1.2;
   }
-  .tab .ico{font-size:22.5px;line-height:1.1;filter:grayscale(1);opacity:.62}
+  .tab .lb{position:relative;display:inline-block}
   .tab.on{color:var(--brand)}
-  .tab.on .ico{filter:none;opacity:1}
 
   /* ---------- modal ---------- */
   .modal-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
@@ -470,17 +470,23 @@
   .db-chip.off{background:var(--red-soft);border-color:#f7d4d5;color:#b3261e}
   .admin-chip{max-width:190px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 
-  /* ---------- 탭바 6칸 · 메신저 배지 ---------- */
-  .tabbar-inner{grid-template-columns:repeat(8,1fr)}
-  .tab{padding:8px 0 7px;font-size:11.5px;gap:1px;min-width:0;letter-spacing:-.55px;white-space:nowrap}
-  .tab .ico{font-size:25px;line-height:1.05}
-  .tab{position:relative}
+  /* ---------- 탭바 8칸 · 아이콘 없이 글자만 · 메신저 배지 ---------- */
+  /* 칸 너비를 글자 길이에 맞춰 나눈다 — 8칸이 겹치지 않으면서 글자를 가장 크게 넣는 배분
+     (홈 0.8 · 근무·입금 1.95 · 인력 1.05 · 거래처 1.4 · 문자 1.05 · 메신저 1.85 · 장부 1.05 · 소개자 1.4 = 10.55) */
+  .tabbar-inner{grid-template-columns:0.8fr 1.95fr 1.05fr 1.4fr 1.05fr 1.85fr 1.05fr 1.4fr}
+  .tab{font-size:15.5px;min-width:0;letter-spacing:-.5px;white-space:nowrap}
   .tab-badge{
-    position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:999px;
-    background:var(--red);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;
-    padding:0 4px;line-height:1;border:1.5px solid #fff;
+    position:absolute;top:-14px;left:calc(100% - 8px);min-width:15px;height:15px;border-radius:999px;
+    background:var(--red);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;
+    padding:0 4px;line-height:1;border:1.5px solid #fff;letter-spacing:0;
   }
   .tab-badge[hidden]{display:none}
+  @media (max-width:380px){
+    .tab{font-size:14.5px;letter-spacing:-.45px}
+  }
+  @media (max-width:340px){
+    .tab{font-size:13.5px}
+  }
 
   /* ---------- 메신저 ---------- */
   .msgr-head{
@@ -970,14 +976,14 @@
 
   <nav class="tabbar">
     <div class="tabbar-inner" id="tabbar">
-      <button class="tab" data-act="tab" data-tab="home"><span class="ico">🏠</span>홈</button>
-      <button class="tab" data-act="tab" data-tab="shifts"><span class="ico">📋</span>근무·입금</button>
-      <button class="tab" data-act="tab" data-tab="workers"><span class="ico">👷</span>인력</button>
-      <button class="tab" data-act="tab" data-tab="clients"><span class="ico">🏢</span>거래처</button>
-      <button class="tab" data-act="tab" data-tab="sms"><span class="ico">✉️</span>문자</button>
-      <button class="tab" data-act="tab" data-tab="messenger"><span class="ico">💬</span>메신저<span class="tab-badge" id="chatBadge" hidden>0</span></button>
-      <button class="tab" data-act="tab" data-tab="ledger"><span class="ico">📒</span>장부</button>
-      <button class="tab" data-act="tab" data-tab="referrers"><span class="ico">🤝</span>소개자</button>
+      <button class="tab" data-act="tab" data-tab="home"><span class="lb">홈</span></button>
+      <button class="tab" data-act="tab" data-tab="shifts"><span class="lb">근무·입금</span></button>
+      <button class="tab" data-act="tab" data-tab="workers"><span class="lb">인력</span></button>
+      <button class="tab" data-act="tab" data-tab="clients"><span class="lb">거래처</span></button>
+      <button class="tab" data-act="tab" data-tab="sms"><span class="lb">문자</span></button>
+      <button class="tab" data-act="tab" data-tab="messenger"><span class="lb">메신저<span class="tab-badge" id="chatBadge" hidden>0</span></span></button>
+      <button class="tab" data-act="tab" data-tab="ledger"><span class="lb">장부</span></button>
+      <button class="tab" data-act="tab" data-tab="referrers"><span class="lb">소개자</span></button>
     </div>
   </nav>
 </div>
@@ -1701,7 +1707,7 @@ const sumWage = arr => arr.reduce((a, s) => a + num(s.wage), 0);
 const SB_URL = 'https://jcwqckpeermclndcerqq.supabase.co';
 const SB_PUBLISHABLE_KEY = 'sb_publishable_g4AH8ZbBoj3STVdgnRPeuA_lMxAicek';
 /* 화면 빌드 표시 — 휴대폰이 새 화면을 받았는지 설정에서 바로 확인 */
-const APP_BUILD = '2026-12-03 · 글자·아이콘 추가 확대';
+const APP_BUILD = '2026-12-03 · 하단 탭 글자 확대';
 const TABLES = { workers: 'wf_workers', clients: 'wf_clients', logs: 'wf_logs', sms: 'wf_sms', chat: 'wf_messages', expenses: 'wf_expenses', referrers: 'wf_referrers', attendance: 'wf_attendance' };
 const TABLE_LIST = ['workers', 'clients', 'logs', 'sms', 'chat', 'expenses', 'referrers', 'attendance'];
 const TABLE_LABEL = { workers: 'wf_workers (인력)', clients: 'wf_clients (거래처)', logs: 'wf_logs (근무·입금)', sms: 'wf_sms (문자)', chat: 'wf_messages (메신저)', expenses: 'wf_expenses (장부 수입·지출)', referrers: 'wf_referrers (소개자)', attendance: 'wf_attendance (출근 일지)' };
