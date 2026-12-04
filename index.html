@@ -1707,7 +1707,7 @@ const sumWage = arr => arr.reduce((a, s) => a + num(s.wage), 0);
 const SB_URL = 'https://jcwqckpeermclndcerqq.supabase.co';
 const SB_PUBLISHABLE_KEY = 'sb_publishable_g4AH8ZbBoj3STVdgnRPeuA_lMxAicek';
 /* 화면 빌드 표시 — 휴대폰이 새 화면을 받았는지 설정에서 바로 확인 */
-const APP_BUILD = '2026-12-03 · 하단 탭 글자 확대';
+const APP_BUILD = '2026-12-04 · 뒤로가기 단계 이동';
 const TABLES = { workers: 'wf_workers', clients: 'wf_clients', logs: 'wf_logs', sms: 'wf_sms', chat: 'wf_messages', expenses: 'wf_expenses', referrers: 'wf_referrers', attendance: 'wf_attendance' };
 const TABLE_LIST = ['workers', 'clients', 'logs', 'sms', 'chat', 'expenses', 'referrers', 'attendance'];
 const TABLE_LABEL = { workers: 'wf_workers (인력)', clients: 'wf_clients (거래처)', logs: 'wf_logs (근무·입금)', sms: 'wf_sms (문자)', chat: 'wf_messages (메신저)', expenses: 'wf_expenses (장부 수입·지출)', referrers: 'wf_referrers (소개자)', attendance: 'wf_attendance (출근 일지)' };
@@ -5148,10 +5148,11 @@ function renderSmsList(){
    모달
    ============================================================ */
 /* ============================================================
-   안드로이드 뒤로가기 — 모달은 닫히고, 탭은 직전 탭으로
+   안드로이드 뒤로가기 — 창은 닫히고, 탭·하위 보기는 직전 단계로, 홈은 한 번 더
    ============================================================ */
-const NAV = { seq: 0, pending: 0 };
+const NAV = { seq: 0, pending: 0, exitArmed: false, exitAt: 0, hops: 0, booted: false };
 const NAV_TABS = ['home', 'shifts', 'workers', 'clients', 'sms', 'messenger', 'ledger', 'referrers'];
+const NAV_EXIT_MS = 2000;   /* 홈에서 '한 번 더'로 종료할 수 있는 시간 */
 
 function navPush(state){
   try { history.pushState(state, ''); } catch(e){}
@@ -5164,6 +5165,21 @@ function navReplace(state){
 }
 function navStateModal(){
   return (history.state && history.state.modal) || '';
+}
+/* 지금 화면의 인력 탭 하위 보기(명부는 빈 값) — 기록에 함께 남긴다 */
+function navWvNow(){
+  return (ui.tab === 'workers' && ui.workerView && ui.workerView !== 'list') ? ui.workerView : '';
+}
+/* 앱을 열 때, 홈에서 뒤로가기 한 번에 앱이 닫히지 않도록 발판 항목을 하나 깔아 둔다.
+   발판이 없으면 홈에서 첫 뒤로가기가 곧바로 앱을 떠난다(설치형 앱이면 종료). */
+function navBoot(){
+  if (NAV.booted) return;
+  NAV.booted = true;
+  try {
+    const tab = NAV_TABS.indexOf(ui.tab) >= 0 ? ui.tab : 'home';
+    history.replaceState({ tab: tab, wv: navWvNow() }, '');
+    history.pushState({ tab: tab, wv: navWvNow() }, '');
+  } catch(e){}
 }
 function navStateTab(){
   const st = history.state;
@@ -5180,28 +5196,63 @@ function closeTopModalFromUi(){
   else { top.remove(); unlockBodyScroll(); }
   return true;
 }
+/* 더 돌아갈 화면이 없을 때(맨 아래) — 바로 꺼지지 않고 한 번 막는다.
+   2초 안에 또 누르면 그때는 막지 않고 브라우저 기록을 그대로 넘긴다(설치형 앱이면 종료). */
+function navExitGuard(){
+  const now = Date.now();
+  if (NAV.exitArmed && now - NAV.exitAt <= NAV_EXIT_MS){
+    NAV.exitArmed = false;
+    NAV.exitAt = 0;
+    /* 두 번째 뒤로가기 — 앱 항목을 지나 브라우저 기록 밖으로 나간다(설치형 앱이면 종료) */
+    NAV.hops = 10;
+    try { history.back(); } catch(e){}
+    return;
+  }
+  NAV.exitArmed = true;
+  NAV.exitAt = now;
+  NAV.hops = 0;
+  toast('한 번 더 누르면 종료됩니다');
+  /* 지금 화면을 기록에 한 칸 더 쌓아 앱이 그대로 남게 한다 */
+  navPush({ tab: ui.tab, wv: navWvNow() });
+}
 window.addEventListener('popstate', () => {
   if (NAV.pending > 0){ NAV.pending--; return; }
+  /* 종료를 확인한 뒤에는 앱 항목을 지나 기록 밖으로 계속 나간다 */
+  if (NAV.hops > 0){
+    const hs = history.state || {};
+    if (hs.tab || hs.modal){
+      NAV.hops--;
+      try { history.back(); } catch(e){}
+      return;
+    }
+    NAV.hops = 0;
+    return;
+  }
   const top = topModalEl();
   if (top){
+    NAV.exitArmed = false;
     if (top.__closeFromHistory) top.__closeFromHistory();
     else { top.remove(); unlockBodyScroll(); }
     return;
   }
   /* 인력 탭 하위 보기 — 뒤로가기로 명부 ↔ 통계 ↔ 월별 */
   const st = history.state || {};
-  const curWv = (ui.workerView && ui.workerView !== 'list') ? ui.workerView : '';
-  if (st.tab === 'workers' && (st.wv || '') !== curWv){
-    ui.tab = 'workers';
+  const curWv = navWvNow();
+  if (ui.tab === 'workers' && st.tab === 'workers' && (st.wv || '') !== curWv){
+    NAV.exitArmed = false;
     ui.workerView = st.wv || 'list';
     render(true);
     return;
   }
   const t = navStateTab();
   if (t && t !== ui.tab && NAV_TABS.indexOf(t) >= 0){
+    NAV.exitArmed = false;
     ui.tab = t;
     render();
+    return;
   }
+  /* 홈(맨 아래) — 앱이 바로 꺼지지 않게 한 번 막는다 */
+  navExitGuard();
 });
 
 function openModal(opts){
@@ -8107,6 +8158,8 @@ if (!DB.currentAdminId || !adminById(DB.currentAdminId)) DB.currentAdminId = (DB
 sessionLoad();
 if (isLoggedIn()) DB.currentAdminId = AUTH.adminId;
 else ui.loginAdmin = DB.currentAdminId;
+/* 홈에서 뒤로가기 한 번에 앱이 닫히지 않도록 발판을 깔고 그린다 */
+navBoot();
 render();
 if (isLoggedIn()) initDb();
 /* 로그인 화면에서도 관리자 이름·비밀번호는 다른 기기와 맞춘다 (인력·기록 같은 자료는 로그인 후에만) */
