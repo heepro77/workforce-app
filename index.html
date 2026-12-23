@@ -772,6 +772,57 @@
   .th-chip.on{border-color:#bfe6cf;background:#f4fbf7}
   .th-empty{font-size:15px;font-weight:800;color:#8b95a1;margin-top:6px}
 
+  /* ---------- 날짜별 근무 기록 한눈에 보기 (오늘 근무 기록 창의 날짜별 탭 · 근무·입금 탭 상단) ---------- */
+  .dv-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e7ebf2;border:1px solid #dde3ec;border-radius:12px;padding:4px;margin:0 0 10px}
+  .dv-seg-b{border:0;background:transparent;border-radius:9px;padding:8px 2px;font-family:inherit;font-size:16.5px;font-weight:900;color:#5b6674;letter-spacing:-.4px;white-space:nowrap}
+  .dv-seg-b.on{background:#fff;color:var(--brand-deep);box-shadow:0 1px 4px rgba(16,24,40,.14)}
+  .dv-nav{display:flex;gap:6px;align-items:center;margin:0 0 8px}
+  .dv-nav-label{flex:1;min-width:0;text-align:center;font-size:17.5px;font-weight:900;letter-spacing:-.4px;color:#1b1f27;white-space:nowrap}
+  .dv-all{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-family:inherit;font-size:14.5px;font-weight:900;color:#5b6674;white-space:nowrap}
+  .dv-all.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .dv-sum{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;background:#f7f9fc;border:1px solid #e6ecf5;border-radius:11px;padding:8px 11px;margin:0 0 8px;font-size:14.5px;font-weight:800;color:#5b6674;line-height:1.45}
+  .dv-sum b{font-size:16.5px;font-weight:900;color:#1b1f27;font-variant-numeric:tabular-nums}
+  .dv-sum .in b{color:var(--brand-deep)}
+  .dv-sum .out b{color:#a9430a}
+  .dv-chips{display:flex;gap:5px;overflow-x:auto;padding:1px 0 6px;scrollbar-width:none}
+  .dv-chips::-webkit-scrollbar{display:none}
+  .dv-chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-family:inherit;font-size:15px;font-weight:800;color:#4b5563;white-space:nowrap}
+  .dv-chip small{font-size:13px;font-weight:800;color:#98a1ad;margin-left:3px}
+  .dv-chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .dv-chip.on small{color:#dbe4fb}
+  .dv-list{display:flex;flex-direction:column;gap:7px}
+  .dv-day{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+  .dv-day.open{border-color:#c9d8ff}
+  .dv-head{display:block;width:100%;text-align:left;border:0;background:#fff;padding:9px 11px 8px;font-family:inherit;color:inherit}
+  .dv-day.open .dv-head{background:#f5f8ff}
+  .dv-h1{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:15px;font-weight:800;color:#4b5563;line-height:1.45}
+  .dv-h1 b{font-size:17.5px;font-weight:900;color:#1b1f27;letter-spacing:-.3px}
+  .dv-caret{margin-left:auto;font-size:13px;color:#98a1ad;flex:0 0 auto}
+  .dv-h2{display:flex;flex-wrap:wrap;gap:4px 5px;margin-top:5px;font-size:14px;font-weight:800}
+  .dv-m{border-radius:7px;padding:2px 7px;background:#f1f4f9;color:#8b95a1;white-space:nowrap}
+  .dv-m b{font-weight:900;font-variant-numeric:tabular-nums}
+  .dv-m.in{background:#eef3ff;color:#4c67c9}
+  .dv-m.in b{color:var(--brand-deep)}
+  .dv-m.out{background:#fff4e6;color:#a16307}
+  .dv-m.out b{color:#a9430a}
+  .dv-m.bal-in{background:#eef3ff;color:#4c67c9}
+  .dv-m.bal-in b{color:var(--brand-deep)}
+  .dv-m.bal-out{background:#fdeeea;color:#a8463a}
+  .dv-m.bal-out b{color:#b3261e}
+  .dv-body{padding:2px 9px 9px;border-top:1px dashed var(--line)}
+  .dv-rec{padding:8px 2px;border-bottom:1px solid #f1f3f6}
+  .dv-rec:last-child{border-bottom:0}
+  .dv-rec-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:16px;font-weight:900;color:#1b1f27}
+  .dv-rec-pills{margin-left:auto;display:inline-flex;gap:3px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .dv-pill-l{font-size:12.5px;font-weight:800;color:#98a1ad;margin-left:3px}
+  .dv-rec-sub{font-size:14.5px;font-weight:700;color:#5b6674;margin-top:2px;line-height:1.5}
+  .dv-rec-sub b{font-weight:900;color:#1b1f27}
+  .dv-empty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:20px 14px;text-align:center;font-size:15.5px;font-weight:700;color:#8b95a1;line-height:1.6}
+  .dv-secbar{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:2px 4px 7px}
+  .dv-secbar h2{margin:0;font-size:16.5px;font-weight:900;color:var(--muted);letter-spacing:-.1px}
+  .dv-secbar i{font-style:normal;font-size:13.5px;font-weight:800;color:#98a1ad}
+  .dv-secbar.gap{margin-top:16px}
+
   /* ---------- 소개자 · 소개인 정산 ---------- */
   .ref-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 10px}
   .ref-cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center;box-shadow:var(--shadow)}
@@ -1672,6 +1723,9 @@ const ui = {
   statMonth: 'current',    /* 개인별 통계 기간: current · YYYY-MM · all */
   statSort: 'pay',         /* 개인별 통계 정렬: pay · hours · days */
   attMonth: '',            /* 월별 출퇴근 달: 빈 값이면 이번 달 */
+  dateMonth: '',           /* 날짜별 근무 기록 달: 빈 값이면 이번 달 · 'all' 전체 기간 */
+  dateWorker: 'all',       /* 날짜별 근무 기록 인력 필터 */
+  dateOpenDays: '@latest',  /* 날짜별 근무 기록에서 펼친 날들: '@latest' 가장 최근 1일만 · 배열이면 그 날들 펼침 */
   todayStatus: 'all',
   todayAge: 'all',
   clientQuery: '',
@@ -1707,7 +1761,7 @@ const sumWage = arr => arr.reduce((a, s) => a + num(s.wage), 0);
 const SB_URL = 'https://jcwqckpeermclndcerqq.supabase.co';
 const SB_PUBLISHABLE_KEY = 'sb_publishable_g4AH8ZbBoj3STVdgnRPeuA_lMxAicek';
 /* 화면 빌드 표시 — 휴대폰이 새 화면을 받았는지 설정에서 바로 확인 */
-const APP_BUILD = '2026-12-04 · 뒤로가기 단계 이동';
+const APP_BUILD = '2026-12-23 · 날짜별 근무 기록 한눈에';
 const TABLES = { workers: 'wf_workers', clients: 'wf_clients', logs: 'wf_logs', sms: 'wf_sms', chat: 'wf_messages', expenses: 'wf_expenses', referrers: 'wf_referrers', attendance: 'wf_attendance' };
 const TABLE_LIST = ['workers', 'clients', 'logs', 'sms', 'chat', 'expenses', 'referrers', 'attendance'];
 const TABLE_LABEL = { workers: 'wf_workers (인력)', clients: 'wf_clients (거래처)', logs: 'wf_logs (근무·입금)', sms: 'wf_sms (문자)', chat: 'wf_messages (메신저)', expenses: 'wf_expenses (장부 수입·지출)', referrers: 'wf_referrers (소개자)', attendance: 'wf_attendance (출근 일지)' };
@@ -3700,6 +3754,9 @@ function viewShifts(){
       '<br><button class="btn primary" data-act="add-shift" style="margin-top:12px">근무 등록</button></div>';
 
   return '' +
+  '<div class="dv-secbar"><h2>📅 날짜별 근무 기록</h2><i>날짜를 누르면 그날 상세가 펼쳐집니다</i></div>' +
+  dvBodyHTML(ui) +
+  '<div class="dv-secbar gap"><h2>📋 근무 기록 · 입금</h2><i>' + base.length + '건 · 입금 처리</i></div>' +
   '<div class="sumbar">' +
     '<div class="sumcell in wait">' +
       '<div class="k">🏢 거래처 미입금 · 수금 대기</div>' +
@@ -4591,7 +4648,162 @@ function todayHoursHTML(){
   return '<div class="th-sum">' + head + '<div class="th-chips">' + chips + '</div></div>';
 }
 
-function openAllShifts(){
+/* ============================================================
+   날짜별 근무 기록 한눈에 보기 (2026-12-23 추가)
+   · 기존 wf_logs(DB.shifts) 기록만 프론트에서 날짜별로 묶는다 — DB는 건드리지 않는다
+   · 오늘 근무 기록 창의 [오늘 | 날짜별] 전환과 근무·입금 탭 상단에서 함께 쓴다
+   · 날짜 카드: 최신 날짜가 위, 누르면 그날 상세가 펼쳐지고 다시 누르면 접힌다
+   ============================================================ */
+const dvWorkerKey = s => s.workerId || ('name:' + (s.workerName || ''));
+function dvMonthKey(store){
+  const k = store && store.dateMonth;
+  if (k === 'all') return 'all';
+  if (!k || !/^\d{4}-\d{2}$/.test(k)) return curMonthKey();
+  return k > curMonthKey() ? curMonthKey() : k;
+}
+/* 그 달(또는 전체 기간)에 기록이 있는 인력 — 칩 필터용, 출역 많은 순 */
+function dvWorkersInMonth(monthKey){
+  const map = new Map();
+  (DB.shifts || []).forEach(s => {
+    if (!s.date) return;
+    if (monthKey !== 'all' && String(s.date).slice(0, 7) !== monthKey) return;
+    const id = dvWorkerKey(s);
+    const o = map.get(id) || { id: id, name: wName(s), count: 0 };
+    o.count++;
+    map.set(id, o);
+  });
+  return Array.from(map.values()).sort((a, b) =>
+    (b.count - a.count) || String(a.name).localeCompare(String(b.name), 'ko'));
+}
+function dvResolvedWorker(store, monthKey){
+  const w = (store && store.dateWorker) || 'all';
+  if (w === 'all') return 'all';
+  return dvWorkersInMonth(monthKey).some(x => x.id === w) ? w : 'all';
+}
+/* 날짜별 묶음 — 날짜 내림차순(최신 위), 하루 안에서는 시작 시각 순 */
+function dvMonthData(monthKey, workerKey){
+  const map = new Map();
+  (DB.shifts || []).forEach(s => {
+    if (!s.date || !/^\d{4}-\d{2}-\d{2}$/.test(String(s.date))) return;
+    if (monthKey !== 'all' && String(s.date).slice(0, 7) !== monthKey) return;
+    if (workerKey && workerKey !== 'all' && dvWorkerKey(s) !== workerKey) return;
+    let g = map.get(s.date);
+    if (!g){ g = { day: s.date, shifts: [], workers: {} }; map.set(g.day, g); }
+    g.shifts.push(s);
+    g.workers[dvWorkerKey(s)] = 1;
+  });
+  const days = Array.from(map.values()).map(g => {
+    g.shifts.sort((a, b) => timeMin(a.start) - timeMin(b.start));
+    const cDue = g.shifts.filter(s => !s.clientPaid);
+    const wDue = g.shifts.filter(s => !s.workerPaid);
+    const cAmt = sumWage(cDue), wAmt = sumWage(wDue);
+    const hours = Math.round(g.shifts.reduce((a, s) => a + (isOpenShift(s) ? 0 : num(hoursOf(s))), 0) * 10) / 10;
+    return {
+      day: g.day, shifts: g.shifts,
+      workerN: Object.keys(g.workers).length,
+      hours: hours, wage: sumWage(g.shifts),
+      cAmt: cAmt, wAmt: wAmt, bal: Math.round(cAmt - wAmt),
+      cDueN: cDue.length, wDueN: wDue.length
+    };
+  }).sort((a, b) => String(b.day).localeCompare(String(a.day)));
+  const tot = {
+    days: days.length,
+    n: days.reduce((a, g) => a + g.shifts.length, 0),
+    hours: Math.round(days.reduce((a, g) => a + g.hours, 0) * 10) / 10,
+    wage: days.reduce((a, g) => a + g.wage, 0),
+    cAmt: days.reduce((a, g) => a + g.cAmt, 0),
+    wAmt: days.reduce((a, g) => a + g.wAmt, 0)
+  };
+  tot.bal = Math.round(tot.cAmt - tot.wAmt);
+  return { days: days, tot: tot };
+}
+function dvOpenDaysFor(store, data){
+  const latest = data.days.length ? data.days[0].day : '';
+  const cur = store ? store.dateOpenDays : null;
+  if (cur === '@latest' || !Array.isArray(cur)) return latest ? [latest] : [];
+  const valid = data.days.map(g => g.day);
+  return cur.filter(d => valid.indexOf(d) >= 0);
+}
+/* 회차 한 줄의 입금·지급 알약 — 둘 다 끝났으면 '완료', 남은 쪽은 미입금·미지급 */
+function dvPayPillsHTML(s){
+  if (isOpenShift(s)) return '<span class="due-pill wait">근무중</span>';
+  if (s.clientPaid && s.workerPaid) return '<span class="due-pill ok">완료</span>';
+  return '<span class="dv-pill-l">거래처</span>' +
+      (s.clientPaid ? '<span class="due-pill ok">입금완료</span>' : '<span class="due-pill wait">미입금</span>') +
+    '<span class="dv-pill-l">인력</span>' +
+      (s.workerPaid ? '<span class="due-pill ok">지급완료</span>' : '<span class="due-pill wait">미지급</span>');
+}
+function dvRecHTML(s){
+  const open = isOpenShift(s);
+  const w = workerById(s.workerId);
+  const name = s.workerName || (w && w.name) || '인력';
+  const place = shiftPlaceName(s) || '거래처 미지정';
+  const allow = allowanceOf(s);
+  const payTxt = open ? ' · 진행중'
+    : ' · ' + hoursOf(s) + '시간 · <b>' + won(s.wage) + '</b>' +
+      (allow ? ' <span style="color:#8a6400">(수당 ' + won(allow) + ' 포함)</span>' : '');
+  return '<div class="dv-rec" data-id="' + esc(s.id) + '">' +
+    '<div class="dv-rec-top"><b>' + esc(name) + '</b>' + (w ? ageGroupBadge(w, { none: true }) : '') +
+      '<span class="dv-rec-pills">' + dvPayPillsHTML(s) + '</span></div>' +
+    '<div class="dv-rec-sub">🏢 ' + esc(place) + ' · ' + esc(onOffText(s)) + payTxt + '</div>' +
+  '</div>';
+}
+function dvDayHTML(g, open){
+  const balCls = g.bal > 0 ? 'bal-in' : (g.bal < 0 ? 'bal-out' : '');
+  const balTxt = (g.bal > 0 ? '+' : (g.bal < 0 ? '−' : '')) + won(Math.abs(g.bal));
+  const head = '<button type="button" class="dv-head" data-act="dview-day" data-day="' + esc(g.day) + '"' +
+      ' aria-expanded="' + (open ? 'true' : 'false') + '">' +
+    '<span class="dv-h1"><b>' + esc(fmtDate(g.day)) + '</b>' +
+      '<span>인원 ' + g.workerN + '명 · 총 ' + esc(monthHoursText(g.hours)) + ' · 일당 ' + won(g.wage) + '</span>' +
+      '<span class="dv-caret">' + (open ? '▲' : '▼') + '</span></span>' +
+    '<span class="dv-h2">' +
+      '<span class="dv-m ' + (g.cAmt > 0 ? 'in' : '') + '">받을돈 <b>' + won(g.cAmt) + '</b></span>' +
+      '<span class="dv-m ' + (g.wAmt > 0 ? 'out' : '') + '">줄돈 <b>' + won(g.wAmt) + '</b></span>' +
+      '<span class="dv-m ' + balCls + '">잔액 <b>' + balTxt + '</b></span>' +
+    '</span>' + '</button>';
+  if (!open) return '<div class="dv-day" data-day="' + esc(g.day) + '">' + head + '</div>';
+  return '<div class="dv-day open" data-day="' + esc(g.day) + '">' + head +
+    '<div class="dv-body">' + g.shifts.map(dvRecHTML).join('') + '</div></div>';
+}
+/* 날짜별 한눈에 보기 본문 — 상단 월 이동 · 합계 한 줄 · 인력 칩 · 날짜 카드 목록 */
+function dvBodyHTML(store){
+  const mk = dvMonthKey(store);
+  const isAll = mk === 'all';
+  const workers = dvWorkersInMonth(mk);
+  const workerKey = dvResolvedWorker(store, mk);
+  const data = dvMonthData(mk, workerKey);
+  const openDays = dvOpenDaysFor(store, data);
+  const totalMonthN = workers.reduce((a, o) => a + o.count, 0);
+  const canNext = !isAll && mk < curMonthKey();
+  const nav = '<div class="dv-nav">' +
+    '<button type="button" class="att-arrow" data-act="dview-month" data-val="-1" aria-label="지난 달"' + (isAll ? ' disabled' : '') + '>‹</button>' +
+    '<div class="dv-nav-label">' + (isAll ? '전체 기간' : esc(monthLabel(mk))) + '</div>' +
+    '<button type="button" class="att-arrow" data-act="dview-month" data-val="1" aria-label="다음 달"' + (canNext ? '' : ' disabled') + '>›</button>' +
+    '<button type="button" class="dv-all' + (isAll ? ' on' : '') + '" data-act="dview-all" aria-pressed="' + (isAll ? 'true' : 'false') + '">전체</button>' +
+  '</div>';
+  const t = data.tot;
+  const sum = '<div class="dv-sum">' +
+    '<span>총 출역 <b>' + t.n + '건</b></span>' +
+    '<span>총 <b>' + esc(monthHoursText(t.hours)) + '</b></span>' +
+    '<span>일당 합계 <b>' + won(t.wage) + '</b></span>' +
+    '<span class="' + (t.cAmt > 0 ? 'in' : '') + '">받을돈 <b>' + won(t.cAmt) + '</b></span>' +
+    '<span class="' + (t.wAmt > 0 ? 'out' : '') + '">줄돈 <b>' + won(t.wAmt) + '</b></span>' +
+  '</div>';
+  const chips = workers.length
+    ? '<div class="dv-chips">' +
+        '<button type="button" class="dv-chip' + (workerKey === 'all' ? ' on' : '') + '" data-act="dview-worker" data-val="all">전체 <small>' + totalMonthN + '</small></button>' +
+        workers.map(o => '<button type="button" class="dv-chip' + (workerKey === o.id ? ' on' : '') + '" data-act="dview-worker" data-val="' + esc(o.id) + '">' +
+          esc(o.name) + ' <small>' + o.count + '</small></button>').join('') +
+      '</div>'
+    : '';
+  const list = data.days.length
+    ? '<div class="dv-list">' + data.days.map(g => dvDayHTML(g, openDays.indexOf(g.day) >= 0)).join('') + '</div>'
+    : '<div class="dv-empty">' + (isAll ? '이 기간에' : esc(monthLabel(mk)) + '에') +
+        (workerKey !== 'all' ? ' 이 인력의' : '') + ' 근무 기록이 없습니다.</div>';
+  return '<div class="dv">' + nav + sum + chips + list + '</div>';
+}
+
+function recordsTodayData(){
   const today = dispatchDateKey();
   /* 오늘(기준일) 회차만 — 지난 회차는 창에 넣지 않고 기록도 지우지 않는다 */
   const list = (DB.shifts || []).filter(s => s.date === today)
@@ -4606,33 +4818,103 @@ function openAllShifts(){
   const cAmt = sumWage(cDue);
   const wAmt = sumWage(wDue);
   const bal = Math.round(cAmt - wAmt);
-  const balState = bal > 0 ? 'bal-in' : (bal < 0 ? 'bal-out' : 'bal-zero');
-  const balText = (bal > 0 ? '+' : (bal < 0 ? '−' : '')) + won(Math.abs(bal));
-
-  const body = '<div class="wh">' +
-    todayHoursHTML() +
+  return { today: today, list: list, cDue: cDue, wDue: wDue, tHours: tHours, tWage: tWage,
+    whoN: whoN, cAmt: cAmt, wAmt: wAmt, bal: bal };
+}
+function recordsTodayBody(){
+  const d = recordsTodayData();
+  const balState = d.bal > 0 ? 'bal-in' : (d.bal < 0 ? 'bal-out' : 'bal-zero');
+  const balText = (d.bal > 0 ? '+' : (d.bal < 0 ? '−' : '')) + won(Math.abs(d.bal));
+  return todayHoursHTML() +
     '<button class="btn primary wide" type="button" data-act="records-add">＋ 새 근무시간 등록</button>' +
     '<div class="wh-sum" style="grid-template-columns:repeat(2,1fr);margin-top:10px">' +
-      '<div class="wh-cell"><b>' + list.length + '건</b><span>오늘 기록</span></div>' +
-      '<div class="wh-cell"><b>' + won(tWage) + '</b><span>오늘 일당</span></div>' +
-      '<div class="wh-cell ' + (cAmt > 0 ? 'due-in' : 'done') + '"><b>' + won(cAmt) + '</b><span>받을 돈 · ' + cDue.length + '건</span></div>' +
-      '<div class="wh-cell ' + (wAmt > 0 ? 'due-out' : 'done') + '"><b>' + won(wAmt) + '</b><span>줄 돈 · ' + wDue.length + '건</span></div>' +
+      '<div class="wh-cell"><b>' + d.list.length + '건</b><span>오늘 기록</span></div>' +
+      '<div class="wh-cell"><b>' + won(d.tWage) + '</b><span>오늘 일당</span></div>' +
+      '<div class="wh-cell ' + (d.cAmt > 0 ? 'due-in' : 'done') + '"><b>' + won(d.cAmt) + '</b><span>받을 돈 · ' + d.cDue.length + '건</span></div>' +
+      '<div class="wh-cell ' + (d.wAmt > 0 ? 'due-out' : 'done') + '"><b>' + won(d.wAmt) + '</b><span>줄 돈 · ' + d.wDue.length + '건</span></div>' +
       '<div class="wh-cell wide ' + balState + '"><b>' + balText + '</b><span>잔액 · 받을 돈 − 줄 돈</span></div>' +
     '</div>' +
-    '<div class="wh-h">오늘 근무 <i>' + esc(fmtDate(today)) + ' · ' + list.length + '건' +
-      (tHours ? ' · ' + tHours + '시간' : '') + '</i></div>' +
-    (list.length ? list.map(allShiftRow).join('')
+    '<div class="wh-h">오늘 근무 <i>' + esc(fmtDate(d.today)) + ' · ' + d.list.length + '건' +
+      (d.tHours ? ' · ' + d.tHours + '시간' : '') + '</i></div>' +
+    (d.list.length ? d.list.map(allShiftRow).join('')
       : '<p class="form-note">오늘 근무 기록이 없습니다. 위의 <b>＋ 새 근무시간 등록</b>으로 바로 넣을 수 있습니다.</p>') +
     '<p class="form-note">행의 <b>계좌 문자 · 수정 · 삭제</b>로 바로 고칠 수 있습니다. 지난 근무 기록과 입금 처리는 <b>근무·입금</b> 탭에서 봅니다.</p>' +
-    '<button class="btn ghost wide" type="button" data-act="worker-shifts-tab" data-id="all">근무·입금 탭에서 보기</button>' +
+    '<button class="btn ghost wide" type="button" data-act="worker-shifts-tab" data-id="all">근무·입금 탭에서 보기</button>';
+}
+/* 날짜별 보기 상태 — 오늘 근무 기록 창 안에서만 쓰는 상태 */
+const RECORDS = { mode: 'today', dateMonth: '', dateWorker: 'all', dateOpenDays: '@latest' };
+function recordsSegHTML(){
+  return '<div class="dv-seg" role="tablist" aria-label="근무 기록 보기">' +
+    '<button type="button" role="tab" class="dv-seg-b' + (RECORDS.mode !== 'date' ? ' on' : '') + '" aria-selected="' + (RECORDS.mode !== 'date' ? 'true' : 'false') + '" data-act="records-mode" data-val="today">오늘</button>' +
+    '<button type="button" role="tab" class="dv-seg-b' + (RECORDS.mode === 'date' ? ' on' : '') + '" aria-selected="' + (RECORDS.mode === 'date' ? 'true' : 'false') + '" data-act="records-mode" data-val="date">날짜별</button>' +
   '</div>';
-
-  openModal({
+}
+function allShiftsBodyHTML(){
+  return recordsSegHTML() + '<div class="wh">' +
+    (RECORDS.mode === 'date' ? dvBodyHTML(RECORDS) : recordsTodayBody()) + '</div>';
+}
+function allShiftsHeadInfo(){
+  if (RECORDS.mode === 'date'){
+    const mk = dvMonthKey(RECORDS);
+    const data = dvMonthData(mk, dvResolvedWorker(RECORDS, mk));
+    const t = data.tot;
+    return {
+      title: '날짜별 근무 기록',
+      sub: (mk === 'all' ? '전체 기간' : monthLabel(mk)) + ' · ' + t.days + '일 · ' + t.n + '건' +
+        (t.hours ? ' · ' + monthHoursText(t.hours) : '') +
+        (t.wage ? ' · ' + won(t.wage) : '')
+    };
+  }
+  const d = recordsTodayData();
+  return {
     title: '오늘 근무 기록',
-    sub: '인력 ' + whoN + '명 · 오늘 ' + list.length + '건' + (tHours ? ' · ' + tHours + '시간' : ''),
-    body,
+    sub: '인력 ' + d.whoN + '명 · 오늘 ' + d.list.length + '건' + (d.tHours ? ' · ' + d.tHours + '시간' : '')
+  };
+}
+/* 같은 창 안에서 오늘 ↔ 날짜별을 바꿔 그린다 (창을 다시 열지 않아 뒤로가기 기록이 늘지 않는다) */
+function paintAllShiftsModal(keepScroll){
+  const wrap = topModalEl();
+  if (!wrap || !wrap.__recordsModal) return;
+  const info = allShiftsHeadInfo();
+  const hd = $('.modal-hd', wrap);
+  if (hd){
+    const h2 = $('h2', hd); if (h2) h2.textContent = info.title;
+    const p = $('p', hd); if (p) p.textContent = info.sub;
+  }
+  const body = $('.modal-body', wrap);
+  if (body){
+    const top = body.scrollTop || 0;
+    body.innerHTML = allShiftsBodyHTML();
+    body.scrollTop = keepScroll ? top : 0;
+  }
+}
+function openAllShifts(mode){
+  RECORDS.mode = mode === 'date' ? 'date' : 'today';
+  if (RECORDS.mode === 'date'){
+    RECORDS.dateMonth = curMonthKey();
+    RECORDS.dateWorker = 'all';
+    RECORDS.dateOpenDays = '@latest';
+  }
+  const info = allShiftsHeadInfo();
+  const opened = openModal({
+    title: info.title,
+    sub: info.sub,
+    body: allShiftsBodyHTML(),
     noFooter: true
   });
+  const wrap = opened.wrap;
+  wrap.__recordsModal = true;
+  /* 날짜별을 보다가 뒤로가기 → 이전 단계인 '오늘' 보기로 돌아가고, 오늘 보기에서 뒤로가기 → 창이 닫힌다 */
+  wrap.__closeFromHistory = () => {
+    if (RECORDS.mode === 'date'){
+      RECORDS.mode = 'today';
+      paintAllShiftsModal(false);
+      navPush({ modal: wrap.getAttribute('data-nav'), tab: ui.tab });
+      return;
+    }
+    opened.close(true);
+  };
+  return opened;
 }
 
 /* 인력 탭 하위 보기 — 명부 / 개인별 통계 / 월별 출퇴근 */
@@ -7855,6 +8137,52 @@ document.addEventListener('click', ev => {
       const sid = id;
       closeTopModal();
       setTimeout(() => askDeleteShift(sid, () => returnToShiftRecords()), 80);
+      break;
+    }
+
+    /* ---------- 날짜별 근무 기록 한눈에 보기 (창의 날짜별 탭 · 근무·입금 탭 상단) ---------- */
+    case 'records-mode': {
+      const val = el.dataset.val === 'date' ? 'date' : 'today';
+      if (RECORDS.mode === val) break;
+      RECORDS.mode = val;
+      if (val === 'date'){
+        RECORDS.dateMonth = curMonthKey();
+        RECORDS.dateWorker = 'all';
+        RECORDS.dateOpenDays = '@latest';
+      }
+      paintAllShiftsModal(false);
+      break;
+    }
+    case 'dview-month':
+    case 'dview-all':
+    case 'dview-worker':
+    case 'dview-day': {
+      const wrap = el.closest('.modal-wrap');
+      const store = wrap ? RECORDS : ui;
+      const cur = dvMonthKey(store);
+      if (act === 'dview-month'){
+        if (cur === 'all') break;
+        const next = monthShift(cur, Number(el.dataset.val || 0));
+        if (next > curMonthKey()) break;      /* 이번 달 뒤로는 가지 않는다 */
+        store.dateMonth = next;
+        store.dateOpenDays = '@latest';
+        if (dvResolvedWorker(store, next) !== (store.dateWorker || 'all')) store.dateWorker = 'all';
+      } else if (act === 'dview-all'){
+        store.dateMonth = cur === 'all' ? curMonthKey() : 'all';
+        store.dateWorker = 'all';
+        store.dateOpenDays = '@latest';
+      } else if (act === 'dview-worker'){
+        store.dateWorker = el.dataset.val || 'all';
+        store.dateOpenDays = '@latest';
+      } else if (act === 'dview-day'){
+        const data = dvMonthData(cur, dvResolvedWorker(store, cur));
+        const curOpen = dvOpenDaysFor(store, data);
+        const day = el.dataset.day || '';
+        /* 누르면 그날을 펼치고 다시 누르면 접는다 — 여러 날을 함께 펼쳐 둘 수 있다 */
+        store.dateOpenDays = curOpen.indexOf(day) >= 0 ? curOpen.filter(d => d !== day) : curOpen.concat([day]);
+      }
+      if (wrap) paintAllShiftsModal(act === 'dview-day');
+      else render();
       break;
     }
 
