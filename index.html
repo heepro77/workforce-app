@@ -1263,7 +1263,7 @@ grant select, insert, update, delete on
   to anon, authenticated;
 
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-js.min.js"></script>
 <script>
 "use strict";
 
@@ -1761,7 +1761,7 @@ const sumWage = arr => arr.reduce((a, s) => a + num(s.wage), 0);
 const SB_URL = 'https://jcwqckpeermclndcerqq.supabase.co';
 const SB_PUBLISHABLE_KEY = 'sb_publishable_g4AH8ZbBoj3STVdgnRPeuA_lMxAicek';
 /* 화면 빌드 표시 — 휴대폰이 새 화면을 받았는지 설정에서 바로 확인 */
-const APP_BUILD = '2026-12-23 · 날짜별 근무 기록 한눈에';
+const APP_BUILD = '2026-12-29 · 오프라인 저장 지원';
 const TABLES = { workers: 'wf_workers', clients: 'wf_clients', logs: 'wf_logs', sms: 'wf_sms', chat: 'wf_messages', expenses: 'wf_expenses', referrers: 'wf_referrers', attendance: 'wf_attendance' };
 const TABLE_LIST = ['workers', 'clients', 'logs', 'sms', 'chat', 'expenses', 'referrers', 'attendance'];
 const TABLE_LABEL = { workers: 'wf_workers (인력)', clients: 'wf_clients (거래처)', logs: 'wf_logs (근무·입금)', sms: 'wf_sms (문자)', chat: 'wf_messages (메신저)', expenses: 'wf_expenses (장부 수입·지출)', referrers: 'wf_referrers (소개자)', attendance: 'wf_attendance (출근 일지)' };
@@ -1792,6 +1792,41 @@ const SYNC = {
   adminIds: null          /* DB에 실제로 있는 관리자 id (null = 아직 확인 전) */
 };
 let renderDirty = false;
+
+/* ---------- 오프라인 저장 큐 ----------
+   오프라인이거나 DB에 바로 못 보낸 변경(추가·수정·삭제)을 이 기기에 순서대로 쌓아 두고,
+   연결되면(window online · 앱 다시 열기 · 다시 연결) 순서대로 DB에 올린다. */
+const QUEUE_KEY = 'wfp_queue_v1';
+const OQ = { items: [], flushing: false, toastShown: false };
+function queueLoad(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+    OQ.items = Array.isArray(raw) ? raw.filter(x => x && x.kind && x.type && x.id) : [];
+  } catch(e){ OQ.items = []; }
+}
+function queueSave(){
+  try {
+    if (OQ.items.length) localStorage.setItem(QUEUE_KEY, JSON.stringify(OQ.items));
+    else localStorage.removeItem(QUEUE_KEY);
+  } catch(e){}
+}
+function queueCount(){ return OQ.items.length; }
+function queueRemove(kind, id){
+  const before = OQ.items.length;
+  OQ.items = OQ.items.filter(x => !(x.kind === kind && x.id === id));
+  if (OQ.items.length !== before){ queueSave(); try { renderHeader(); } catch(e){} }
+}
+function queueAdd(kind, type, id, row){
+  if (!id) return;
+  OQ.items = OQ.items.filter(x => !(x.kind === kind && x.id === id));
+  OQ.items.push({ kind: kind, type: type, id: id, row: row || null, at: new Date().toISOString() });
+  queueSave();
+  if (!OQ.toastShown){
+    OQ.toastShown = true;
+    try { toast('오프라인 저장 · 연결되면 자동으로 DB에 반영됩니다'); } catch(e){}
+  }
+  try { renderHeader(); } catch(e){}
+}
 
 function adminLabel(a){
   if (!a) return '알 수 없음';
@@ -2056,14 +2091,19 @@ function colAttend(a){
 
 /* ---------- 연결 상태 ---------- */
 function dbChipMeta(){
+  const pend = queueCount();
+  const pendTxt = pend ? ' · 대기 ' + pend + '건' : '';
+  if (typeof navigator !== 'undefined' && navigator.onLine === false)
+    return { text: '🔴 오프라인 · 기기 저장본' + pendTxt, cls: 'off' };
   if (SYNC.state === 'live'){
-    if (SYNC.rt === 'err') return { text: '🟡 실시간 재연결 중', cls: 'pending' };
+    if (SYNC.rt === 'err') return { text: '🟡 실시간 재연결 중' + pendTxt, cls: 'pending' };
+    if (pend) return { text: '🟠 반영 대기 ' + pend + '건', cls: 'pending' };
     return { text: '🟢 실시간 연결됨', cls: 'live' };
   }
-  if (SYNC.state === 'offline') return { text: '🔴 오프라인 · 로컬', cls: 'off' };
-  if (SYNC.state === 'connecting') return { text: '🟡 연결 중…', cls: 'pending' };
-  if (SYNC.state === 'pending') return { text: '🟡 DB 테이블 대기중', cls: 'pending' };
-  return { text: '🟡 연결 준비', cls: 'pending' };
+  if (SYNC.state === 'offline') return { text: '🔴 오프라인 · 기기 저장본' + pendTxt, cls: 'off' };
+  if (SYNC.state === 'connecting') return { text: '🟡 연결 중…' + (pend ? ' · 대기 ' + pend + '건' : ''), cls: 'pending' };
+  if (SYNC.state === 'pending') return { text: '🟡 DB 테이블 대기중' + (pend ? ' · 대기 ' + pend + '건' : ''), cls: 'pending' };
+  return { text: '🟡 연결 준비' + (pend ? ' · 대기 ' + pend + '건' : ''), cls: 'pending' };
 }
 function setDbState(s, msg){
   SYNC.state = s;
@@ -2108,8 +2148,7 @@ function missingColumnOf(err){
   const m = msg.match(/'([A-Za-z0-9_]+)'\s*column/i) || msg.match(/column\s+"?([A-Za-z0-9_]+)"?/i);
   return m ? m[1] : '';
 }
-function dbUpsert(kind, row){
-  if (!SYNC.client || SYNC.state !== 'live') return Promise.resolve(false);
+function sendRow(kind, row){
   const table = TABLES[kind];
   const send = (payload, left) => {
     try {
@@ -2125,23 +2164,86 @@ function dbUpsert(kind, row){
             delete next[col];
             return send(next, left - 1);
           }
-          noteDbError(r.error); return false;
+          return { ok: false, error: r.error };
         }
-        return true;
-      }).catch(e => { noteDbError(e); return false; });
-    } catch(e){ noteDbError(e); return Promise.resolve(false); }
+        return { ok: true };
+      }).catch(e => ({ ok: false, error: e, network: true }));
+    } catch(e){ return Promise.resolve({ ok: false, error: e, network: true }); }
   };
   return send(row, 3);
 }
+function dbUpsert(kind, row){
+  const id = row && row.id;
+  if (!SYNC.client || SYNC.state !== 'live'){ queueAdd(kind, 'upsert', id, row); return Promise.resolve(false); }
+  return sendRow(kind, row).then(res => {
+    if (res.ok){ queueRemove(kind, id); return true; }
+    if (res.network || isNetworkError(res.error)){
+      queueAdd(kind, 'upsert', id, row);
+      setDbState('offline', String((res.error && res.error.message) || res.error || '네트워크 오류'));
+      return false;
+    }
+    noteDbError(res.error); return false;
+  });
+}
 function dbDelete(kind, id){
-  if (!SYNC.client || SYNC.state !== 'live' || !id) return Promise.resolve(false);
+  if (!id) return Promise.resolve(false);
+  if (!SYNC.client || SYNC.state !== 'live'){ queueAdd(kind, 'delete', id, null); return Promise.resolve(false); }
   const table = TABLES[kind];
   try {
     return SYNC.client.from(table).delete().eq('id', id).then(r => {
-      if (r && r.error){ noteDbError(r.error); return false; }
-      return true;
-    }).catch(e => { noteDbError(e); return false; });
-  } catch(e){ noteDbError(e); return Promise.resolve(false); }
+      if (r && r.error){
+        if (isNetworkError(r.error)){
+          queueAdd(kind, 'delete', id, null);
+          setDbState('offline', String(r.error.message || r.error));
+          return false;
+        }
+        noteDbError(r.error); return false;
+      }
+      queueRemove(kind, id); return true;
+    }).catch(e => {
+      queueAdd(kind, 'delete', id, null);
+      setDbState('offline', String((e && e.message) || e || '네트워크 오류'));
+      return false;
+    });
+  } catch(e){ queueAdd(kind, 'delete', id, null); return Promise.resolve(false); }
+}
+/* 큐를 앞에서부터 하나씩 DB에 올린다. 실패한 항목은 큐에 남겨 두고 나중에 다시 시도한다. */
+async function flushQueue(){
+  if (OQ.flushing || !OQ.items.length || !SYNC.client) return 0;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return 0;
+  OQ.flushing = true;
+  let done = 0;
+  try {
+    while (OQ.items.length){
+      const op = OQ.items[0];
+      let res;
+      if (op.type === 'delete'){
+        try {
+          res = await SYNC.client.from(TABLES[op.kind]).delete().eq('id', op.id)
+            .then(r => (r && r.error) ? { ok: false, error: r.error } : { ok: true })
+            .catch(e => ({ ok: false, error: e, network: true }));
+        } catch(e){ res = { ok: false, error: e, network: true }; }
+      } else {
+        res = await sendRow(op.kind, op.row);
+      }
+      if (!res.ok) break;
+      OQ.items.shift();
+      queueSave();
+      done++;
+    }
+  } finally { OQ.flushing = false; }
+  if (done){ try { renderHeader(); } catch(e){} }
+  if (OQ.items.length){ try { setTimeout(retryQueue, 15000); } catch(e){} }
+  return done;
+}
+function retryQueue(){
+  if (SYNC.state !== 'live' || !OQ.items.length) return;
+  flushQueue().then(n => {
+    if (n){
+      try { saveDB(); } catch(e){}
+      try { toast('대기 중이던 ' + n + '건을 DB에 반영했습니다'); } catch(e){}
+    }
+  });
 }
 function syncWorker(w){
   /* DB에 age_group 칸이 없어도 이 기기에서 고른 연령대 구분이 사라지지 않게 남겨 둔다 */
@@ -2256,6 +2358,10 @@ async function loadFromDb(keepScroll){
   setDbState('connecting', '');
   await loadAdminsFromDb();
   subscribeAdmins();          /* 표가 살아 있으면 관리자 계정 변경도 실시간으로 받는다 */
+  /* 이 기기에 쌓아 둔 오프라인 변경을 먼저 올려 두고, 그다음 서버 목록을 받는다 */
+  const flushedBeforeLoad = OQ.items.length
+    ? await Promise.race([flushQueue(), new Promise(r => setTimeout(() => r(0), 8000))])
+    : 0;
   const res = {};
   await Promise.all(TABLE_LIST.map(async k => { res[k] = await fetchTable(k); }));
 
@@ -2311,6 +2417,8 @@ async function loadFromDb(keepScroll){
     setDbState('live', '');
     subscribeRealtime();
     flushPendingChat();
+    if (flushedBeforeLoad) toast('오프라인 저장 ' + flushedBeforeLoad + '건을 DB에 반영했습니다');
+    if (OQ.items.length) setTimeout(retryQueue, 600);
   } else {
     setDbState('pending', missingNames.length
       ? '일부 테이블이 없습니다: ' + missingNames.join(', ')
@@ -2350,8 +2458,9 @@ function subscribeAdmins(){
     ch.subscribe(status => {
       if (status === 'SUBSCRIBED') return;
       if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED'){
+        if (SYNC.adminChannel !== ch) return;   /* 이미 정리한 채널이면 다시 부르지 않는다(콜백 재진입 방지) */
+        SYNC.adminChannel = null;               /* 다음 동기화 때 다시 연결 */
         try { SYNC.client.removeChannel(ch); } catch(e){}
-        if (SYNC.adminChannel === ch) SYNC.adminChannel = null;   /* 다음 동기화 때 다시 연결 */
       }
     });
     SYNC.adminChannel = ch;
@@ -2616,10 +2725,12 @@ function copySchema(){
   } else fallback();
 }
 function dbStateLine(){
-  if (SYNC.state === 'live') return '🟢 실시간 연결됨 · 관리자 3명 화면에 즉시 반영';
-  if (SYNC.state === 'offline') return '🔴 오프라인 · 이 브라우저에만 저장';
-  if (SYNC.state === 'connecting') return '🟡 DB에 연결하는 중…';
-  return '🟡 DB 테이블 대기중 · 이 브라우저에 저장하고 있습니다';
+  const pend = queueCount();
+  const pendTxt = pend ? ' · 대기 ' + pend + '건 (연결되면 자동 반영)' : '';
+  if (SYNC.state === 'live') return '🟢 실시간 연결됨 · 관리자 3명 화면에 즉시 반영' + pendTxt;
+  if (SYNC.state === 'offline') return '🔴 오프라인 · 기기 저장본 표시 중' + pendTxt;
+  if (SYNC.state === 'connecting') return '🟡 DB에 연결하는 중…' + pendTxt;
+  return '🟡 DB 테이블 대기중 · 이 브라우저에 저장하고 있습니다' + pendTxt;
 }
 function openDbStatus(){
   const rows = TABLE_LIST.map(k => {
@@ -2757,9 +2868,19 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) retu
 window.addEventListener('focus', returnSync);
 window.addEventListener('pageshow', ev => { if (ev && ev.persisted) returnSync(); });
 window.addEventListener('online', () => {
+  try { renderHeader(); } catch(e){}
   if (SYNC.state === 'offline'){ reconnectDb(); return; }
+  if (OQ.items.length && SYNC.state === 'live'){
+    flushQueue().then(n => {
+      if (n){
+        try { saveDB(); } catch(e){}
+        try { toast('대기 중이던 ' + n + '건을 DB에 반영했습니다'); } catch(e){}
+      }
+    });
+  }
   returnSync();
 });
+window.addEventListener('offline', () => { try { renderHeader(); } catch(e){} });
 
 
 /* ============================================================
@@ -3212,7 +3333,8 @@ function renderHeader(){
     const meta = dbChipMeta();
     chip.textContent = meta.text;
     chip.className = 'db-chip ' + meta.cls;
-    chip.title = SYNC.error ? (meta.text + ' · ' + SYNC.error) : meta.text;
+    const pendTip = queueCount() ? ' · 대기 ' + queueCount() + '건 · 연결되면 자동 반영' : '';
+    chip.title = (SYNC.error ? (meta.text + ' · ' + SYNC.error) : meta.text) + pendTip;
   }
 }
 
@@ -8480,6 +8602,7 @@ document.addEventListener('keydown', ev => {
 /* ============================================================
    시작
    ============================================================ */
+queueLoad();
 DB = loadDB();
 if (!DB.currentAdminId || !adminById(DB.currentAdminId)) DB.currentAdminId = (DB.admins[0] || {}).id;
 /* 로그인 세션이 있으면 바로 들어가고, 없으면 로그인 화면부터 (데이터·DB 읽기 전) */
